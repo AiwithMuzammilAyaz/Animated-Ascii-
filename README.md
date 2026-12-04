@@ -1,136 +1,318 @@
 # ✨ Animated ASCII Portrait
 
-Turn any photo into a **living portrait made of glowing ASCII characters**: it breathes,
-blinks, follows your cursor with its eyes, and its hair blows in the wind, strand by strand.
+### Turn any photo into a living, breathing work of ASCII art.
 
-Plain HTML + CSS + JavaScript on a `<canvas>`. No libraries, no build step, no install, no
-server, and **your photo never leaves your computer**.
+Transform an ordinary photograph into a cinematic animated portrait made entirely of glowing, colorful ASCII characters.
 
-Follow [@aiwithaarzoo](https://www.instagram.com/aiwithaarzoo/) on Instagram for more AI builds like this.
+Your portrait breathes, blinks, follows your cursor with its eyes, and moves its hair with the wind — all inside your browser.
+
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=for-the-badge\&logo=javascript\&logoColor=black)" alt="JavaScript"/>
+&#x20; \<img src="[https://img.shields.io/badge/HTML5-Canvas-E34F26?style=for-the-badge&logo=html5&logoColor=white](https://img.shields.io/badge/HTML5-Canvas-E34F26?style=for-the-badge\&logo=html5\&logoColor=white)" alt="HTML5"/>
+&#x20; \<img src="[https://img.shields.io/badge/CSS3-Styling-1572B6?style=for-the-badge&logo=css3&logoColor=white](https://img.shields.io/badge/CSS3-Styling-1572B6?style=for-the-badge\&logo=css3\&logoColor=white)" alt="CSS3"/>
+&#x20; \<img src="[https://img.shields.io/badge/License-MIT-green?style=for-the-badge](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)" alt="MIT License"/>
+\</p>
+
+\<p align="center">
+&#x20; \<b>No frameworks. No dependencies. No build tools.\</b>\<br/>
+&#x20; Just HTML, CSS, JavaScript and Canvas.
+\</p>
 
 ---
 
-## 1. Try it in 30 seconds
+## 🚀 Experience the Magic
 
-1. Download this repo (**Code → Download ZIP**, then unzip) or `git clone` it.
-2. Double-click **`index.html`** to open it in Chrome, Edge, Firefox or Safari.
-3. Click **Choose a photo** (or drop a photo onto the page).
-4. Press **`C`**, then click **the eye on the left of the screen**, **the eye on the right**, and
-   **the bottom of the chin**. Blinking and eye-tracking switch on.
+**Animated ASCII Portrait** converts your photo into a dynamic ASCII experience.
 
-That's the whole portrait, live in your browser. Read on to make it permanent and fine-tune it.
+- 🎭 Cinematic portrait reveal
+- 👀 Interactive eye tracking
+- 😉 Natural blinking animation
+- 🌬️ Realistic hair movement
+- 🫁 Subtle breathing effects
+- ✨ Glowing characters and particles
+- 🖱️ Interactive cursor effects
+- 🎨 Dark and paper themes
+- 📸 Export portraits as PNG
 
-## 2. Make it permanent (so it opens straight to your portrait)
+Your photo is processed locally in your browser. It is not uploaded to an external server by this application.
 
-Browsers can't read the pixels of a local image file on their own, so a tiny script bakes
-your photo into a file the page can load. It needs [Node.js](https://nodejs.org) (no packages).
+---
 
-1. Copy your photo into this folder, e.g. `my-photo.jpg`.
-2. In a terminal, in this folder, run:
-   ```bash
-   node tools/embed-photo.js my-photo.jpg
-   ```
-   This creates **`my-portrait.js`** (your photo + settings).
-3. Open `index.html`, press **`C`** and click your eyes and chin. The page shows a block of
-   `eyes: … face: …` settings (it's also copied to your clipboard).
-4. Open `my-portrait.js` in any text editor and replace the `eyes` and `face` lines at the top
-   with that block. Save and reload the page.
+## ⚡ Get Started in 30 Seconds
 
-> 🔒 `my-portrait.js` and photo files are listed in `.gitignore`, so they are **never committed**.
-> Your photo stays private even if you push this repo to GitHub.
+### 1. Download the project
 
-## 3. Fine-tune it (optional)
+```bash
+git clone https://github.com/AiwithMuzammilAyaz/Animated-Ascii-.git
+```
 
-All settings live at the top of `my-portrait.js` (or `portrait.js`). Positions are fractions of
-the photo: `x` 0 = left edge → 1 = right edge, `y` 0 = top → 1 = bottom.
-Press **`D`** to see every setting drawn as green shapes over your photo.
+### 2. Open the project
 
-| Setting | What it does | Example |
-|---|---|---|
-| `eyes` | Eye centres and sizes, for blinking and gaze | set by pressing `C` |
-| `face` | Face oval; dark areas outside it are treated as hair | set by pressing `C` |
-| `wind` | Direction the hair blows: `x: 1` right, `x: -1` left, `y: -0.2` slightly up | `{ x: 1, y: -0.2 }` |
-| `body` | Dark clothing areas, so they breathe instead of blowing like hair | `[[[0.05,0.88],[0.2,0.87],[0.25,1],[0.05,1]]]` |
-| `hand` | Outline of a visible hand (polygon) | `[[0.23,0.55],[0.28,0.45],…]` |
-| `fingers` | Each finger as a line from knuckle to fingertip | `[[[0.23,0.55],[0.26,0.49],[0.29,0.46]], …]` |
+```bash
+cd Animated-Ascii-
+```
 
-To find coordinates for `body`, `hand` and `fingers`: open your photo in any image viewer that
-shows the cursor position, and divide by the photo's width/height. Or guess, press `D`, adjust.
-Leave them as `[]` if you don't need them.
+### 3. Launch the application
 
-In `animated-ascii.js` you can also change:
+Double-click `index.html` to open it in your browser.
 
-| Constant | Default | Effect |
-|---|---|---|
-| `CHAR_SIZE` | `9.5` | Character height in px. Lower = more detail, higher = chunkier |
-| `RAMP` | `" .:-~=+*?!7%8@0"` | Characters from lightest to densest |
-| `REVEAL_SECONDS` | `3.4` | Length of the opening reveal |
+Alternatively, use a local development server.
 
-## Tips for the best result
+### 4. Create your portrait
 
-- **Background:** a plain white/light backdrop or a cut-out PNG with transparency works best.
-  The background is removed automatically, and loose flyaway hairs over it are kept as faint strokes.
-- **Lighting:** an evenly lit face with a clear contrast against the hair.
-- **Framing:** head and shoulders, face roughly in the upper middle. Landscape or portrait both work.
-- **Size:** around 700–1200 px wide is plenty; bigger photos just make `my-portrait.js` larger.
+1. Click **Choose a photo**.
+2. Select your photograph or drag and drop it.
+3. Press `C` to activate setup mode.
+4. Click the left eye, right eye and bottom of the chin.
+5. Watch your portrait come alive!
 
-## Controls
+That's it. No installation or dependencies required for the basic experience.
 
-| Do this | What happens |
-|---|---|
-| Move the mouse | Gentle ripples and a soft spotlight follow the cursor; the eyes follow you |
-| Click / tap | A ripple spreads through the portrait |
-| `C` | Set-up: click eyes and chin |
-| `D` | Show the photo and all settings as green shapes |
-| `T` | Switch between dark (colour on black) and paper (colour ink on white) |
-| `S` | Save the current frame as a PNG |
-| `R` | Replay the reveal |
-| Drop a photo | Load a different photo instantly |
+---
 
-## What's alive
+## 🎨 Features
 
-- **Cinematic, borderless scene**: fills the window, fades in from black, starts close on the
-  eyes and pulls back; the portrait's edges feather into a drifting ASCII backdrop with a beam
-  of light, vignette, film grain and a soft glow
-- **Decoding reveal**: characters scramble, then settle, from the face outwards
-- **Breathing**: the lower body rises, widens slightly and sways
-- **Hair in the wind**: only some strands catch the wind (plus loose flyaways), pushed in the
-  `wind` direction and settling back, like real hair
-- **Flyaway hairs**: thin strands over the background drawn as faint `- / | \ ~` strokes
-- **Blinking** and **eyes that follow** your cursor
-- **Fingers**: each finger gets a bright core, a dark gap from its neighbour and a glint
-- **Shimmer**, dust, cursor ripples and click ripples; respects "reduce motion"
+| Feature             | Description                                     |
+| ------------------- | ----------------------------------------------- |
+| Cinematic Reveal    | Dramatic opening animation with zoom and fade   |
+| ASCII Rendering     | Converts image brightness into ASCII characters |
+| Eye Tracking        | Eyes follow your cursor                         |
+| Blinking            | Animated eyelids and natural blinking           |
+| Hair Physics        | Individual strands react to wind                |
+| Breathing           | Subtle body movement                            |
+| Interactive Ripples | Cursor and click-based visual effects           |
+| Color Glow          | Glowing characters with original photo colors   |
+| Dark / Paper Mode   | Two visual themes                               |
+| PNG Export          | Save your current portrait                      |
+| Reduced Motion      | Respects system motion preferences              |
 
-## Share your portrait
+---
 
-- **Privately:** zip the folder (including `my-portrait.js`) and send it. The receiver just
-  double-clicks `index.html`.
-- **As a public web page (GitHub Pages):** only if you're happy for your photo to be public,
-  delete the `my-portrait.js` line from `.gitignore`, commit it, push to GitHub, then go to
-  *Settings → Pages* and deploy from the main branch.
+## 🛠️ Technology Stack
 
-## Files
+- **HTML5** — Application structure
+- **CSS3** — Layout, effects and visual presentation
+- **Vanilla JavaScript** — Animation and interactions
+- **Canvas API** — Image processing and ASCII rendering
+- **Node.js** — Optional photo embedding utility
 
-| File | What it is |
-|---|---|
-| `index.html` | The page |
-| `style.css` | Layout, welcome screen and messages |
-| `animated-ascii.js` | Everything else: photo → characters, animation, interaction (commented) |
-| `portrait.js` | Default settings, no photo (safe to commit) |
-| `my-portrait.js` | *Created by you*: your photo + settings (git-ignored) |
-| `tools/embed-photo.js` | Bakes a photo into `my-portrait.js` |
+No external JavaScript libraries are required.
 
-## How it works
+---
 
-1. The photo is drawn onto a tiny hidden canvas, one pixel per character.
-2. Each pixel's brightness (with a local-contrast boost) picks a bold character from
-   ` .:-~=+*?!7%8@0`: hair becomes light strokes, skin becomes solid `8 @ 0`. Each character
-   takes the photo's own colour, and a blurred copy on top makes it glow.
-3. The background (transparent, or white connected to the photo's edge) is removed, and the
-   characters near the edge fade out over ~60px so there's no visible border.
-4. Every frame, each character gets small offsets for breathing, hair, cursor and ripples; eye
-   characters are swapped to move the pupils and close the lids.
+## 📂 Project Structure
 
-## License
+```text
+Animated-Ascii/
+│
+├── index.html
+├── style.css
+├── animated-ascii.js
+├── portrait.js
+├── LICENSE
+├── README.md
+│
+└── tools/
+    └── embed-photo.js
+```
 
-[MIT](LICENSE): free to use, change and share.
+### Main Files
+
+| File                   | Purpose                               |
+| ---------------------- | ------------------------------------- |
+| `index.html`           | Main application                      |
+| `style.css`            | Styling and visual effects            |
+| `animated-ascii.js`    | Rendering, animation and interactions |
+| `portrait.js`          | Default portrait settings             |
+| `tools/embed-photo.js` | Photo embedding utility               |
+| `LICENSE`              | MIT License                           |
+
+---
+
+## 🎮 Keyboard Controls
+
+| Key / Action   | Function                              |
+| -------------- | ------------------------------------- |
+| Mouse Movement | Move eyes and create visual ripples   |
+| Click / Tap    | Create interactive ripple effects     |
+| `C`            | Enter portrait setup mode             |
+| `D`            | Display photo and coordinate overlays |
+| `T`            | Switch between Dark and Paper themes  |
+| `S`            | Export current frame as PNG           |
+| `R`            | Replay cinematic reveal               |
+| Drag & Drop    | Load another photograph               |
+
+---
+
+## 🖼️ Make Your Portrait Permanent
+
+Want your own portrait to load automatically whenever the application opens?
+
+You can embed your photo into a JavaScript file.
+
+### Requirements
+
+- Node.js
+- A photograph
+- A terminal
+
+### Step 1 — Add your photo
+
+Place your photo inside the project directory.
+
+Example:
+
+```text
+my-photo.jpg
+```
+
+### Step 2 — Generate the portrait file
+
+Run:
+
+```bash
+node tools/embed-photo.js my-photo.jpg
+```
+
+This generates:
+
+```text
+my-portrait.js
+```
+
+### Step 3 — Configure your portrait
+
+1. Open `index.html`.
+2. Press `C`.
+3. Select both eyes and the chin.
+4. Copy the generated coordinate settings.
+5. Open `my-portrait.js`.
+6. Replace the `eyes` and `face` settings with your coordinates.
+7. Save and reload the page.
+
+Your customized portrait is now ready.
+
+### 🔒 Privacy Notice
+
+Your photo is processed locally in the browser.
+
+The generated `my-portrait.js` contains your photograph and should be treated as private.
+
+Never commit personal photographs or generated portrait files to a public repository unless you intentionally want to publish them.
+
+---
+
+## ⚙️ Customization
+
+You can customize the animation and portrait settings.
+
+### Portrait Settings
+
+| Setting   | Purpose                      |
+| --------- | ---------------------------- |
+| `eyes`    | Eye positions and dimensions |
+| `face`    | Face boundary                |
+| `wind`    | Hair movement direction      |
+| `body`    | Body and clothing regions    |
+| `hand`    | Hand outline                 |
+| `fingers` | Finger positions             |
+
+### Animation Settings
+
+Inside `animated-ascii.js`, you can adjust:
+
+| Constant         | Default             | Purpose                       |
+| ---------------- | ------------------- | ----------------------------- |
+| `CHAR_SIZE`      | `9.5`               | ASCII character size          |
+| `RAMP`           | `" .:-~=+*?!7%8@0"` | Character brightness sequence |
+| `REVEAL_SECONDS` | `3.4`               | Opening animation duration    |
+
+Experiment with these settings to create your own visual style.
+
+---
+
+## 💡 Tips for Better Results
+
+**Background**
+
+- Plain white or light backgrounds work best.
+- Transparent PNG images are also suitable.
+
+**Lighting**
+
+- Use evenly lit photographs.
+- Maintain clear contrast between the face and background.
+
+**Framing**
+
+- Head-and-shoulders photographs work well.
+- Keep the face around the upper-middle area.
+
+**Image Resolution**
+
+- Around 700–1200 pixels wide is generally sufficient.
+
+---
+
+## 🧠 How It Works
+
+The application uses a hidden canvas to process the original photograph.
+
+1. The image is drawn onto a smaller canvas.
+2. Pixel brightness determines which ASCII character is displayed.
+3. Each character inherits the corresponding image color.
+4. Background removal and edge fading create a borderless portrait.
+5. Animation adds movement to characters, hair and body regions.
+6. Cursor interaction controls eye movement and visual effects.
+
+The result is a living portrait created entirely from text characters.
+
+---
+
+## 🔐 Privacy & Security
+
+- No external image upload is required.
+- Image processing happens locally in the browser.
+- No third-party JavaScript libraries are required.
+- Personal portrait files should remain excluded from public commits.
+
+Always review `.gitignore` before publishing personal files.
+
+---
+
+## 📸 Share Your Creation
+
+Create your own animated ASCII portrait and share the experience!
+
+If you customize the project, consider sharing your version and improvements.
+
+---
+
+## 👨‍💻 Developer
+
+**Muzammil Ayaz**
+
+Computer Science Student | Software Developer | AI & Creative Technology
+
+\<p align="center">   \<a href="[https://www.instagram.com/aiwithmuzammil?hvrq=MTRiemd4OXJzbW95dw==](https://www.instagram.com/aiwithmuzammil?hvrq=MTRiemd4OXJzbW95dw==)">     \<img src="[https://img.shields.io/badge/Instagram-Follow%20%40aiwithmuzammil-E4405F?style=for-the-badge&logo=instagram&logoColor=white](https://img.shields.io/badge/Instagram-Follow%20%40aiwithmuzammil-E4405F?style=for-the-badge\&logo=instagram\&logoColor=white)" alt="Follow on Instagram"/>   \</a> \</p>
+
+---
+
+## ⭐ Support the Project
+
+If you find this project interesting:
+
+- Give this repository a ⭐ Star.
+- Share it with other developers.
+- Build your own creative version.
+- Contribute improvements.
+
+**Built with creativity, code and a little bit of magic.**
+
+---
+
+## 📜 License
+
+This project is licensed under the [MIT License](LICENSE).
+
+Feel free to use, modify and share it under the terms of the license.
